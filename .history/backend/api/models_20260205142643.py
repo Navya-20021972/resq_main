@@ -1,0 +1,24 @@
+import uuid
+from django.db import models
+
+class MissingPerson(models.Model):
+    reference_id = models.UUIDField(default=uuid.uuid4, editable=False, unique=True)
+
+    name = models.CharField(max_length=100)
+    department = models.CharField(max_length=100)
+    dress_code = models.CharField(max_length=200)
+    last_seen_location = models.CharField(max_length=200)
+
+    is_outsider = models.BooleanField(default=False)
+    photo = models.ImageField(upload_to='missing_persons/')
+
+    email = models.EmailField()
+    status = models.CharField(
+        max_length=50,
+        default="Pending Investigation"
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.name} - {self.reference_id}"

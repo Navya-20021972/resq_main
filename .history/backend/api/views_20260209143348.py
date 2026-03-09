@@ -1,0 +1,46 @@
+from rest_framework import viewsets
+from .models import MissingPerson
+from .serializers import MissingPersonSerializer
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework import status
+from .models import MissingPerson
+from .serializers import MissingPersonSerializer
+
+
+@api_view(["GET"])
+def get_report_by_reference(request, reference_id):
+    try:
+        report = MissingPerson.objects.get(reference_id=reference_id)
+    except MissingPerson.DoesNotExist:
+        return Response(
+            {"error": "Invalid reference ID"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    serializer = MissingPersonSerializer(report)
+
+    return Response({
+        "report": serializer.data,
+        "backend_status": {
+            "current_status": report.status,
+            "message": _status_message(report.status)
+        }
+    })
+
+
+@api_view(["GET"])
+def get_reference_by_email(request, email):
+    records = MissingPerson.objects.filter(email=email)
+
+    if not records.exists():
+        return Response({"references": []})
+
+    reference_ids = [str(r.reference_id) for r in records]
+    return Response({"references": reference_ids})
+
+class MissingPersonViewSet(viewsets.ModelViewSet):
+    queryset = MissingPerson.objects.all().order_by("-created_at")
+    serializer_class = MissingPersonSerializer

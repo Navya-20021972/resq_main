@@ -1,0 +1,84 @@
+# ── Python ──────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# ── Virtual environments ─────────────────────
+venv/
+env/
+.venv/
+ENV/
+
+# ── Django sensitive files ───────────────────
+*.env
+.env
+.env.local
+.env.production
+
+# ── Django secret key & settings ────────────
+# Never commit your actual settings with SECRET_KEY
+# Use environment variables instead
+
+# ── Database ─────────────────────────────────
+*.sqlite3
+db.sqlite3
+*.db
+
+# ── Media uploads (user photos, videos) ──────
+# These are user data — don't commit to GitHub
+media/
+
+# ── Static files (generated) ─────────────────
+staticfiles/
+static/
+
+# ── YOLO model weights ────────────────────────
+# Large binary files — use Git LFS or share separately
+*.pt
+*.pth
+*.weights
+*.onnx
+
+# ── Logs ─────────────────────────────────────
+*.log
+logs/
+
+# ── OS files ─────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE files ────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── Node / React ──────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── React build output ────────────────────────
+admin-frontend/dist/
+admin-frontend/build/
+frontend/dist/
+frontend/build/
+
+# ── Jupyter notebooks checkpoints ────────────
+.ipynb_checkpoints/
+
+# ── Pytest ───────────────────────────────────
+.pytest_cache/
+htmlcov/
+.coverage
+
+# ── Temporary detection output ───────────────
+detected_faces/

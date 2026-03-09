@@ -1,0 +1,109 @@
+from rest_framework import viewsets
+from .models import MissingPerson
+from .serializers import MissingPersonSerializer
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework import status
+from .models import MissingPerson
+from .serializers import MissingPersonSerializer
+from django.contrib.auth import authenticate
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework.viewsets import ModelViewSet
+from rest_framework import viewsets
+from .models import Student, MissingPerson, CCTVVideo, Detection
+from .serializers import (
+    StudentSerializer,
+    MissingPersonSerializer,
+    CCTVVideoSerializer,
+    DetectionSerializer,
+)
+
+class MissingPersonAdminView(ModelViewSet):
+    queryset = MissingPerson.objects.all().order_by("-created_at")
+    serializer_class = MissingPersonSerializer
+
+class StudentAdminView(ModelViewSet):
+    queryset = Student.objects.all()
+    serializer_class = StudentSerializer
+
+class CCTVAdminView(ModelViewSet):
+    queryset = CCTVVideo.objects.all().order_by("-uploaded_at")
+    serializer_class = CCTVVideoSerializer
+
+@api_view(["POST"])
+def admin_login(request):
+    username = request.data.get("username")
+    password = request.data.get("password")
+
+    user = authenticate(username=username, password=password)
+
+    if user and user.is_staff:
+        return Response({"success": True})
+
+    return Response({"success": False}, status=401)
+
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+
+@api_view(["POST"])
+def run_detection(request):
+    # 🔥 import INSIDE function
+    from .services.video_processing import extract_frames
+    from .services.face_detection import detect_faces
+
+    return Response({"status": "AI pipeline ready"})
+
+@api_view(["GET"])
+def get_report_by_reference(request, reference_id):
+    try:
+        report = MissingPerson.objects.get(reference_id=reference_id)
+    except MissingPerson.DoesNotExist:
+        return Response(
+            {"error": "Invalid reference ID"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    serializer = MissingPersonSerializer(report)
+
+    return Response({
+        "report": serializer.data,
+        "backend_status": {
+            "current_status": report.status,
+            "message": _status_message(report.status)
+        }
+    })
+def _status_message(status_value):
+    messages = {
+        "Pending Investigation": "Report received. Investigation will start soon.",
+        "Processing": "Checking student database and CCTV footage.",
+        "Detected": "Person detected in CCTV footage.",
+        "Not Detected": "No match found yet.",
+        "Closed": "Case closed."
+    }
+    return messages.get(status_value, "Status unknown")
+
+
+@api_view(["GET"])
+def get_reference_by_email(request, email):
+    records = MissingPerson.objects.filter(email=email)
+
+    if not records.exists():
+        return Response({"references": []})
+
+    reference_ids = [str(r.reference_id) for r in records]
+    return Response({"references": reference_ids})
+
+class MissingPersonViewSet(viewsets.ModelViewSet):
+    queryset = MissingPerson.objects.all().order_by("-created_at")
+    serializer_class = MissingPersonSerializer
+from rest_framework.decorators import api_view
+from .services import run_detection
+
+@api_view(["POST"])
+def trigger_detection(request, person_id):
+    success = run_detection(person_id)
+    return Response({
+        "success": success,
+        "message": "Detection completed"
+    })

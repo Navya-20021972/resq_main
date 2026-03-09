@@ -1,0 +1,18 @@
+# Python
+venv/
+env/
+deepface_env/
+yolo_env/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Build
+dist/
+build/
+
+# Environment
+.env
+

@@ -1,0 +1,5 @@
+path('admin/cctv-videos/',              views.admin_get_cctv_videos, name='admin-get-cctv'),
+path('admin/upload-cctv/',              views.admin_upload_cctv,     name='admin-upload-cctv'),
+path('admin/delete-cctv/<int:video_id>/', views.admin_delete_cctv,   name='admin-delete-cctv'),
+path('admin/run-detection/',            views.admin_run_detection,   name='admin-run-detection'),
+path('admin/update-report-status/',     views.admin_update_status,   name='admin-update-status'),

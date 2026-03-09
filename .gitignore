@@ -1,0 +1,23 @@
+# Python
+venv/
+env/
+deepface_env/
+yolo_env/
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+
+# Build
+dist/
+build/
+
+# Environment
+.env
+
+Add-Content .gitignore "`ndeepface_env/"
+Add-Content .gitignore "`nyolo_env/"
+Add-Content .gitignore "`nvenv/"
+Add-Content .gitignore "`n*.dll"
+Add-Content .gitignore "`n*.lib"
