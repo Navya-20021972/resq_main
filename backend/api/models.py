@@ -31,6 +31,7 @@ class MissingPerson(models.Model):
 
     # Basic info
     name       = models.CharField(max_length=100)
+    student_id = models.CharField(max_length=50, blank=True, null=True)
     department = models.CharField(max_length=100, blank=True)
     dress_code = models.CharField(max_length=200)
     is_outsider = models.BooleanField(default=False)

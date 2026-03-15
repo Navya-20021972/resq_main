@@ -142,6 +142,7 @@ def admin_dashboard(request):
 def submit_missing_person(request):
     try:
         name                  = (request.data.get("name")               or "").strip()
+        student_id            = (request.data.get("studentId")          or request.data.get("student_id") or "").strip()
         dress_code            = (request.data.get("dressCode")          or "").strip()
         department            = (request.data.get("department")         or "").strip()
         is_outsider           = str(request.data.get("isOutsider", "false")).lower() in ("true", "1", "yes")
@@ -157,7 +158,7 @@ def submit_missing_person(request):
         if not last_seen_location: return Response({"error": "Location is required"}, status=400)
 
         mp = MissingPerson.objects.create(
-            name=name, dress_code=dress_code, department=department,
+            name=name, student_id=student_id or None, dress_code=dress_code, department=department,
             is_outsider=is_outsider,
             last_seen_location=last_seen_location,
             last_seen_location_id=last_seen_location_id or None,
@@ -169,6 +170,7 @@ def submit_missing_person(request):
         return Response({
             "reference_id":          str(mp.reference_id),
             "name":                  mp.name,
+            "student_id":            mp.student_id,
             "department":            mp.department,
             "dress_code":            mp.dress_code,
             "last_seen_location":    mp.last_seen_location,
@@ -197,6 +199,7 @@ def check_status(request, reference_id):
         return Response({
             "reference_id":       str(mp.reference_id),
             "name":               mp.name,
+            "student_id":         mp.student_id,
             "status":             mp.status,
             "last_seen_location": mp.last_seen_location,
             "found_location":     mp.found_location,
@@ -233,6 +236,7 @@ def admin_dashboard_stats(request):
             return {
                 "reference_id":          str(mp.reference_id),
                 "name":                  mp.name,
+                "student_id":            mp.student_id,
                 "department":            mp.department,
                 "status":                mp.status,
                 "is_outsider":           mp.is_outsider,
@@ -273,6 +277,7 @@ def admin_get_reports(request):
         return Response([{
             "reference_id":          str(mp.reference_id),
             "name":                  mp.name,
+            "student_id":            mp.student_id,
             "department":            mp.department,
             "status":                mp.status,
             "is_outsider":           mp.is_outsider,

@@ -14,7 +14,7 @@ export default function AdminLogin() {
 
     try {
       const response = await axios.post(
-        "http:///127.0.0.1:8000/api/admin/login/",
+        "http://127.0.0.1:8000/api/admin/login/",
         { username, password },
         { headers: { "Content-Type": "application/json" } }
       );

@@ -75,7 +75,7 @@ function SubmitView({ formData, setFormData, onSubmit, onEmailSearch, onViewDeta
   const handleField = (name) => (e) => {
     const { type, checked, value } = e.target;
     if (name === "isOutsider") {
-      setFormData(p => ({ ...p, isOutsider: checked, department: checked ? "" : p.department }));
+      setFormData(p => ({ ...p, isOutsider: checked, department: checked ? "" : p.department, studentId: checked ? "" : p.studentId }));
     } else {
       setFormData(p => ({ ...p, [name]: value }));
     }
@@ -142,6 +142,14 @@ function SubmitView({ formData, setFormData, onSubmit, onEmailSearch, onViewDeta
               <input
                 type="text" value={formData.name} onChange={handleField("name")}
                 required placeholder="Enter full name" style={S.inputEl}
+                onFocus={focus} onBlur={blur}
+              />
+            </Field>
+            <Field label={`STUDENT ID${formData.isOutsider ? " (N/A)" : " *"}`}>
+              <input
+                type="text" value={formData.studentId} onChange={handleField("studentId")}
+                required={!formData.isOutsider} disabled={formData.isOutsider}
+                placeholder="e.g. AJC22IT018" style={{ ...S.inputEl, opacity: formData.isOutsider ? 0.5 : 1 }}
                 onFocus={focus} onBlur={blur}
               />
             </Field>
@@ -225,7 +233,7 @@ function SubmitView({ formData, setFormData, onSubmit, onEmailSearch, onViewDeta
           {/* Outsider toggle */}
           <div
             style={{ display: "flex", alignItems: "center", gap: "12px", padding: "13px 16px", background: "#f8fafc", borderRadius: "8px", marginBottom: "20px", border: "1px solid #e2e8f0", cursor: "pointer" }}
-            onClick={() => setFormData(p => ({ ...p, isOutsider: !p.isOutsider, department: !p.isOutsider ? "" : p.department }))}>
+            onClick={() => setFormData(p => ({ ...p, isOutsider: !p.isOutsider, department: !p.isOutsider ? "" : p.department, studentId: !p.isOutsider ? "" : p.studentId }))}>
             <div style={{
               width: "18px", height: "18px", borderRadius: "4px",
               border: `2px solid ${formData.isOutsider ? C.blue : "#cbd5e1"}`,
@@ -384,6 +392,7 @@ function DetailsView({ submittedData, statusData, onCheckStatus, onBack, loading
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px", marginBottom: "22px" }}>
             {[
               ["NAME",         d.name,                                  false],
+              ["STUDENT ID",   d.student_id || "N/A",                  false],
               ["DEPARTMENT",   d.department || "Outsider",              false],
               ["CASE STATUS",  d.status || "Processing",                false],
               ["PERSON TYPE",  d.is_outsider ? "Outsider" : "Student",  false],
@@ -431,7 +440,7 @@ function DetailsView({ submittedData, statusData, onCheckStatus, onBack, loading
 export default function App() {
   const [view, setView] = useState("submit");
   const [formData, setFormData] = useState({
-    name: "", dressCode: "", department: "", isOutsider: false,
+    name: "", studentId: "", dressCode: "", department: "", isOutsider: false,
     lastSeenLocation: "", lastSeenLocationId: "", latitude: "", longitude: "", cctvCount: 0,
     submitterEmail: "", photo: null, photoPreview: null
   });
@@ -449,6 +458,7 @@ export default function App() {
     
     const fd = new FormData();
     fd.append("name", formData.name);
+    fd.append("studentId", formData.studentId);
     fd.append("dressCode", formData.dressCode);
     fd.append("department", formData.department);
     fd.append("isOutsider", formData.isOutsider ? "true" : "false");
